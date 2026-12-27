@@ -367,7 +367,8 @@ requests, using the rules in `.github/labeler.yml`:
 
 Labels are only added, never removed. The other standard labels (`duplicate`,
 `wontfix`, `question`, `help wanted`, `good first issue`, `invalid`,
-`accessibility`) are added by hand.
+`accessibility`) are added by hand. Pull requests from forks are skipped (GitHub
+gives them a read-only token), so label those by hand too.
 
 ### Upgrading to v1.11.1
 v1.11.1 fixes the RAWG lookup choosing a little-known game with a longer name
