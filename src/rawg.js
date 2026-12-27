@@ -52,8 +52,10 @@ export function normaliseName(name) {
 
 // Picks the search result that's most likely the game meant, or null.
 //  1. An exact name match that's reasonably popular (the most popular one).
-//  2. Otherwise the most popular result whose name starts with the search
-//     ("Halo" -> Halo Infinite rather than an obscure exact match).
+//  2. Otherwise the most popular result whose name starts with the search, if
+//     it's more popular than the exact match ("Halo" -> Halo Infinite rather
+//     than an obscure "Halo", but "Roadcraft" -> RoadCraft rather than the even
+//     more obscure "ROADCRAFT (itch)").
 //  3. Otherwise an exact match of any popularity.
 // Anything else (names that only share a word or two) counts as not found.
 export function pickResult(query, results) {
@@ -65,7 +67,8 @@ export function pickResult(query, results) {
   const prefix = results
     .filter((r) => normaliseName(r.name).startsWith(`${q} `))
     .sort(byPopularity);
-  return prefix[0] ?? exact[0] ?? null;
+  if (exact[0] && (exact[0].added ?? 0) >= (prefix[0]?.added ?? 0)) return exact[0];
+  return prefix[0] ?? null;
 }
 
 // Co-op labels from RAWG's community tags, most specific first.

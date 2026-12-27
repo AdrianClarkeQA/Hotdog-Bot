@@ -369,6 +369,12 @@ Labels are only added, never removed. The other standard labels (`duplicate`,
 `wontfix`, `question`, `help wanted`, `good first issue`, `invalid`,
 `accessibility`) are added by hand.
 
+### Upgrading to v1.11.1
+v1.11.1 fixes the RAWG lookup choosing a little-known game with a longer name
+over an exact match (Roadcraft matched "ROADCRAFT (itch)" instead of RoadCraft).
+No database or command changes. Games already matched keep their match; fix a
+wrong one with `/games link <game> <rawg link>`.
+
 ### Upgrading to v1.11.0
 v1.11.0 changes `/gaming`: it creates a voice event in `voice-chat` and posts
 the event's link in `gaming-chatter` instead of a text post, and the nightly
