@@ -2,10 +2,10 @@ name: Label pull requests
 
 # Adds GitHub's standard labels to pull requests based on the branch name
 # and the files changed. Rules live in .github/labeler.yml.
-# pull_request_target runs the workflow from main, so it can label PRs;
-# it never checks out or runs the PR's own code.
+# Uses pull_request because GitHub blocks pull_request_target by default on
+# public repositories (since December 2026), which made every run fail to start.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize, edited]
 
 permissions:
@@ -14,6 +14,8 @@ permissions:
 
 jobs:
   label:
+    # PRs from forks only get a read-only token, so they can't be labelled here.
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
