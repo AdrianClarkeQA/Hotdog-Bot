@@ -52,6 +52,15 @@ test("pickResult skips an obscure exact match for the popular series game", () =
   assert.equal(pickResult("Halo", results).name, "Halo Infinite");
 });
 
+test("pickResult keeps a little-known exact match over a less popular longer name", () => {
+  // RAWG has the 2025 RoadCraft (under 100 users) and a 2017 "ROADCRAFT (itch)".
+  const results = [
+    result("ROADCRAFT (itch)", 1, { slug: "roadcraft" }),
+    result("RoadCraft", 44, { slug: "roadcraft-2" }),
+  ];
+  assert.equal(pickResult("Roadcraft", results).slug, "roadcraft-2");
+});
+
 test("pickResult falls back to an unpopular exact match when nothing else fits", () => {
   assert.equal(pickResult("Tiny Indie", [result("Tiny Indie", 4), result("Something Else", 900)]).name, "Tiny Indie");
 });
